@@ -8,6 +8,9 @@ import { Imagen } from '../ui/Imagen'
 import { Modal } from '../ui/Modal'
 import { CuentaRegresiva } from './CuentaRegresiva'
 import { vibrar } from '../../lib/vibrar'
+import { listo } from '../../lib/contenido'
+
+const conDorso = listo(GENERAL.portada.dorsoFoto)
 
 const p = GENERAL.portada
 const suave = [0.22, 1, 0.36, 1] as const
@@ -21,7 +24,7 @@ export function Portada({ onComenzar }: { onComenzar: () => void }) {
     const ahora = Date.now()
     toques.current.n = ahora - toques.current.t < 900 ? toques.current.n + 1 : 1
     toques.current.t = ahora
-    if (toques.current.n >= 7) {
+    if (toques.current.n >= 7 && listo(GENERAL.secretoTitulo)) {
       toques.current.n = 0
       vibrar([20, 60, 20, 60, 40])
       setSecreto(true)
@@ -85,6 +88,7 @@ export function Portada({ onComenzar }: { onComenzar: () => void }) {
         <motion.button
           type="button"
           onClick={() => {
+            if (!conDorso) return
             vibrar(8)
             setVolteada((v) => !v)
           }}
@@ -105,14 +109,14 @@ export function Portada({ onComenzar }: { onComenzar: () => void }) {
             <Corazon className="mt-4 h-4 w-4 text-rosa-400" />
           </div>
         </motion.button>
-        <motion.span
+        {conDorso && <motion.span
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 3 }}
           className="absolute -right-3 -bottom-6 flex items-center gap-1 text-[10px] tracking-wide text-oro-200/70"
         >
           <RotateCw className="h-3 w-3" /> tocala
-        </motion.span>
+        </motion.span>}
       </motion.div>
 
       <motion.div

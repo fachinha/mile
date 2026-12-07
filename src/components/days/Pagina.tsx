@@ -5,6 +5,7 @@ import type { DiaMeta } from '../../content/tipos'
 import { fechaLarga } from '../../lib/tiempo'
 import { Ornamento } from '../ui/Formas'
 import { Estrellas } from '../ui/Estrellas'
+import { listo } from '../../lib/contenido'
 
 interface Props {
   dia: DiaMeta
@@ -65,7 +66,7 @@ export function Pagina({ dia, intro, onVolver, children, oscuro = false }: Props
           {dia.titulo}
         </motion.h1>
         <Ornamento className="relative mt-4" claro={oscuro} />
-        {intro && (
+        {listo(intro) && (
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

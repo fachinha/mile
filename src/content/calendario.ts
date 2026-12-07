@@ -9,7 +9,7 @@ export const DIAS: DiaMeta[] = [
     numero: 1,
     fecha: '2026-12-07',
     titulo: 'El comienzo de todo',
-    bajada: 'Una carta, nuestras primeras fotos y cómo empezó esto.',
+    bajada: 'Nuestro recap, foto por foto.',
     adelanto: 'Hoy empieza todo.',
     apertura: 'sobre',
   },

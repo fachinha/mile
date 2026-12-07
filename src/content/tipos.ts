@@ -93,3 +93,11 @@ export interface GrupoSuenos {
   icono: 'lugares' | 'experiencias' | 'pendientes'
   items: Sueno[]
 }
+
+export interface FotoRecap {
+  src: Ruta
+  /** AAAA-MM-DD */
+  fecha: string
+  /** Frase corta opcional que aparece sobre la foto. */
+  texto?: string
+}

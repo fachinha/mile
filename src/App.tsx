@@ -11,6 +11,8 @@ import type { PropsDia } from './components/days/tipos'
 import { useGuardado } from './hooks/useGuardado'
 import { useAhora } from './hooks/useAhora'
 import { ahora, estaDesbloqueado, modoSimulado, sincronizarHora } from './lib/tiempo'
+import { listo as textoListo } from './lib/contenido'
+import { GENERAL } from './content/general'
 
 /**
  * Cada día se carga por separado (code splitting): el contenido de un día
@@ -116,7 +118,7 @@ export default function App() {
 
   return (
     <>
-      <BotonMusica />
+      {textoListo(GENERAL.musica.titulo) && <BotonMusica />}
       {modoSimulado() && (
         <div className="fixed bottom-2 left-2 z-[99] rounded bg-black/70 px-2 py-1 font-mono text-[10px] text-white">
           DEV · fecha simulada
