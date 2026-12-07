@@ -33,7 +33,7 @@ export function Calendario({ ahora, abiertos, onAbrir, onFinal }: Props) {
           <span className="italic">7 sorpresas</span>
         </h2>
         <p className="mx-auto mt-3 max-w-[18rem] text-[14px] leading-relaxed text-tinta-suave">
-          Miles de recuerdos y una historia que seguimos escribiendo juntos.
+          Siete sorpresas para festejar nuestros dos años.
         </p>
         <Ornamento className="mt-4" />
 

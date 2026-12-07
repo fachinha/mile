@@ -15,13 +15,12 @@ export const GENERAL = {
 
   /**
    * Cuándo vuelve de Buenos Aires (hora Argentina, -03:00).
-   * ✎ Ajustá la hora real de llegada.
    */
-  regreso: '2026-12-08T20:00:00-03:00',
+  regreso: '2026-12-09T04:00:00-03:00',
 
   portada: {
     titulo: 'Nuestro pequeño universo',
-    subtitulo: '7 días para celebrar nuestra historia',
+    subtitulo: '7 días para celebrar nuestros 2 años',
     foto: {
       src: '/media/fotos/foto-2026-11-14-1800.jpg', // foto de ustedes dos (vertical queda mejor)
       alt: 'Mile y Lucas',

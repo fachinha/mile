@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Pause, Play, RotateCcw } from 'lucide-react'
+import { MapPin, Pause, Play, RotateCcw } from 'lucide-react'
 import type { FotoRecap } from '../../content/tipos'
 import { listo } from '../../lib/contenido'
 import { Corazon, Destello } from './Formas'
@@ -11,7 +11,7 @@ const DURACION = 3600
 
 function partes(fecha: string) {
   const [a, m, d] = fecha.split('-').map(Number)
-  return { anio: a, mes: MESES[m - 1], dia: d, esAniversario: m === 12 && d === 7 }
+  return { anio: a, mes: MESES[m - 1], dia: d }
 }
 
 /**
@@ -203,9 +203,9 @@ export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string })
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              {p.esAniversario && (
-                <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-oro-300/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-bordo-900">
-                  <Destello className="h-2.5 w-2.5" /> Un 7 de diciembre
+              {listo(f.evento) && (
+                <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-oro-300/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-bordo-900 shadow-lg">
+                  <Destello className="h-2.5 w-2.5" /> {f.evento}
                 </p>
               )}
               {listo(f.texto) && <p className="mb-1 font-display text-xl italic leading-snug text-crema-50">{f.texto}</p>}
@@ -213,6 +213,11 @@ export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string })
               <p className="mt-1 text-[11px] uppercase tracking-[0.4em] text-crema-100/80">
                 {p.dia} · {p.anio}
               </p>
+              {listo(f.lugar) && (
+                <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] text-crema-50 backdrop-blur">
+                  <MapPin className="h-3 w-3" /> {f.lugar}
+                </p>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>

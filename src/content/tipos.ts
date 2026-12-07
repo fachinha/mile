@@ -100,4 +100,8 @@ export interface FotoRecap {
   fecha: string
   /** Frase corta opcional que aparece sobre la foto. */
   texto?: string
+  /** Fecha especial, aparece como etiqueta dorada (ej: "Tu cumple"). */
+  evento?: string
+  /** Lugar, si no es Bariloche (ej: "Cataratas del Iguazú"). */
+  lugar?: string
 }

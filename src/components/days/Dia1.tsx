@@ -17,7 +17,7 @@ export default function Dia1({ dia, onVolver }: PropsDia) {
   // Las fotos del recap también se pueden ver como álbum de Polaroids.
   const album: Foto[] = (c.recap as FotoRecap[]).map((r) => {
     const [a, m, d] = r.fecha.split('-').map(Number)
-    return { src: r.src, pie: `${MESES[m - 1]} ${a}`, fecha: `${d} de ${MESES[m - 1]} de ${a}`, anecdota: listo(r.texto) ? r.texto : undefined }
+    return { src: r.src, pie: listo(r.evento) ? r.evento : `${MESES[m - 1]} ${a}`, fecha: `${d} de ${MESES[m - 1]} de ${a}${listo(r.lugar) ? ' · ' + r.lugar : ''}`, anecdota: listo(r.texto) ? r.texto : undefined }
   })
   const galeriaLista = c.galeria.filter((f) => listo(f.pie) || listo(f.anecdota))
   const hitos = c.lineaDeTiempo.filter((h) => listo(h.titulo))
