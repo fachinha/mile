@@ -7,7 +7,7 @@ import { Corazon, Destello } from './Formas'
 import { vibrar } from '../../lib/vibrar'
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-const DURACION = 4200
+const DURACION = 3600
 
 function partes(fecha: string) {
   const [a, m, d] = fecha.split('-').map(Number)
