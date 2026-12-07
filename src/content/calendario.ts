@@ -43,7 +43,7 @@ export const DIAS: DiaMeta[] = [
     fecha: '2026-12-11',
     titulo: 'Noche de sushi',
     bajada: 'Hoy salimos a comer sushi, vos y yo.',
-    adelanto: 'Andá preparando los palitos.',
+    adelanto: 'お箸を準備しておいてね。',
     apertura: 'brujula',
   },
   {
