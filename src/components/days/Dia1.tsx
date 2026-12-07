@@ -26,7 +26,7 @@ export default function Dia1({ dia, onVolver }: PropsDia) {
   return (
     <Pagina dia={dia} intro={c.intro} onVolver={onVolver}>
       <Seccion className="pt-2">
-        <Recap fotos={c.recap} titulo={c.recapTitulo} />
+        <Recap fotos={c.recap} titulo={c.recapTitulo} intro={c.recapIntro} />
       </Seccion>
 
       {cartaLista && (

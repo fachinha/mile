@@ -18,7 +18,13 @@ function partes(fecha: string) {
  * Recap tipo "historias": las fotos avanzan solas con su fecha.
  * Tocar a la derecha/izquierda para avanzar/retroceder, mantener apretado para pausar.
  */
-export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string }) {
+const INTRO = '__intro__'
+
+export function Recap({ fotos, titulo, intro }: { fotos: FotoRecap[]; titulo: string; intro?: string }) {
+  // La primera historia puede ser un mensaje de texto
+  const conIntro = listo(intro)
+  const slides: FotoRecap[] = conIntro ? [{ src: INTRO, fecha: fotos[0].fecha }, ...fotos] : fotos
+  const durIntro = conIntro ? Math.max(9000, intro!.split(/\s+/).length * 300) : DURACION
   const [estado, setEstado] = useState<'inicio' | 'viendo' | 'fin'>('inicio')
   const [i, setI] = useState(0)
   const [pausa, setPausa] = useState(false)
@@ -32,22 +38,22 @@ export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string })
     (n: number) => {
       acumulado.current = 0
       setProgreso(0)
-      if (n >= fotos.length) {
+      if (n >= slides.length) {
         setEstado('fin')
         vibrar([20, 50, 20])
       } else setI(Math.max(0, n))
     },
-    [fotos.length],
+    [slides.length],
   )
 
   // Precargar la siguiente foto
   useEffect(() => {
-    const sig = fotos[i + 1]
-    if (sig) {
+    const sig = slides[i + 1]
+    if (sig && sig.src !== INTRO) {
       const img = new Image()
       img.src = sig.src
     }
-  }, [i, fotos])
+  }, [i, slides])
 
   // Reloj de avance
   useEffect(() => {
@@ -56,14 +62,14 @@ export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string })
     const tick = (t: number) => {
       acumulado.current += t - ultimo.current
       ultimo.current = t
-      const p = Math.min(1, acumulado.current / DURACION)
+      const p = Math.min(1, acumulado.current / (slides[i]?.src === INTRO ? durIntro : DURACION))
       setProgreso(p)
       if (p >= 1) ir(i + 1)
       else raf.current = requestAnimationFrame(tick)
     }
     raf.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf.current)
-  }, [estado, pausa, i, ir])
+  }, [estado, pausa, i, ir, slides, durIntro])
 
   // Pausar si sale de la pantalla o cambia de pestaña
   const caja = useRef<HTMLDivElement>(null)
@@ -104,7 +110,8 @@ export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string })
     ir(x < r.width * 0.3 ? i - 1 : i + 1)
   }
 
-  const f = fotos[i]
+  const f = slides[i]
+  const esIntro = f.src === INTRO
   const p = partes(f.fecha)
   const primero = partes(fotos[0].fecha)
 
@@ -159,26 +166,32 @@ export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string })
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6 }}
             >
-              {/* fondo desenfocado (para fotos horizontales) */}
-              <div className="absolute inset-0 scale-125 bg-cover bg-center opacity-60 blur-2xl" style={{ backgroundImage: `url(${f.src})` }} />
-              <motion.img
-                src={f.src}
-                alt=""
-                draggable={false}
-                className="absolute inset-0 h-full w-full object-contain"
-                initial={{ scale: 1.08 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: DURACION / 1000 + 1, ease: 'linear' }}
-              />
+              {esIntro ? (
+                <MensajeIntro texto={intro!} />
+              ) : (
+                <>
+                  {/* fondo desenfocado (para fotos horizontales) */}
+                  <div className="absolute inset-0 scale-125 bg-cover bg-center opacity-60 blur-2xl" style={{ backgroundImage: `url(${f.src})` }} />
+                  <motion.img
+                    src={f.src}
+                    alt=""
+                    draggable={false}
+                    className="absolute inset-0 h-full w-full object-contain"
+                    initial={{ scale: 1.08 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: DURACION / 1000 + 1, ease: 'linear' }}
+                  />
+                </>
+              )}
             </motion.div>
           </AnimatePresence>
 
           <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-bordo-950/90 via-bordo-950/40 to-transparent" />
+          {!esIntro && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-bordo-950/90 via-bordo-950/40 to-transparent" />}
 
           {/* barras de progreso */}
           <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex gap-[3px]">
-            {fotos.map((_, k) => (
+            {slides.map((_, k) => (
               <span key={k} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/30">
                 <span
                   className="block h-full rounded-full bg-white"
@@ -195,7 +208,7 @@ export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string })
 
           {/* fecha */}
           <AnimatePresence mode="wait">
-            <motion.div
+            {!esIntro && <motion.div
               key={f.src + '-txt'}
               className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-6 pb-7 text-center"
               initial={{ opacity: 0, y: 14 }}
@@ -218,7 +231,7 @@ export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string })
                   <MapPin className="h-3 w-3" /> {f.lugar}
                 </p>
               )}
-            </motion.div>
+            </motion.div>}
           </AnimatePresence>
         </div>
       )}
@@ -251,6 +264,65 @@ export function Recap({ fotos, titulo }: { fotos: FotoRecap[]; titulo: string })
           </motion.div>
         )}
       </AnimatePresence>
+    </div>
+  )
+}
+
+/** Primera historia: un mensaje de texto, con un corazón abajo. */
+function MensajeIntro({ texto }: { texto: string }) {
+  const parrafos = texto.split(/\n\s*\n/)
+  return (
+    <div className="papel-oscuro absolute inset-0 flex flex-col items-center justify-center overflow-hidden px-7 pb-10 pt-14 text-center">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-rosa-400/10 blur-3xl" />
+      {[...Array(14)].map((_, k) => (
+        <Destello
+          key={k}
+          className="absolute animate-twinkle text-oro-300/60"
+          style={{ top: `${(k * 37) % 95}%`, left: `${(k * 61) % 95}%`, width: 4 + (k % 3) * 3, height: 4 + (k % 3) * 3, animationDelay: `${(k % 5) * 0.6}s` }}
+        />
+      ))}
+      <motion.p
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.8 }}
+        className="relative text-[10px] uppercase tracking-[0.4em] text-oro-300/80"
+      >
+        Antes de empezar
+      </motion.p>
+      <div className="relative mt-4 space-y-3">
+        {parrafos.map((par, k) => (
+          <motion.p
+            key={k}
+            initial={{ opacity: 0, y: 10, filter: 'blur(4px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ delay: 0.5 + k * 0.9, duration: 0.9 }}
+            className={`font-display leading-snug text-crema-50 ${k === parrafos.length - 1 ? 'text-[1.35rem] italic text-rosa-100' : 'text-[1.12rem]'}`}
+          >
+            {par}
+          </motion.p>
+        ))}
+      </div>
+      <motion.div
+        className="relative mt-6"
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 0.6 + parrafos.length * 0.9, type: 'spring', stiffness: 160, damping: 12 }}
+      >
+        <motion.div animate={{ scale: [1, 1.12, 1, 1.08, 1] }} transition={{ repeat: Infinity, duration: 1.6, delay: 1 }} className="relative">
+          <span className="absolute inset-0 -m-3 rounded-full bg-rosa-300/25 blur-xl" />
+          <svg viewBox="0 0 64 58" className="relative h-14 w-16 drop-shadow-[0_0_12px_rgba(231,195,192,.7)]" aria-hidden>
+            <defs>
+              <linearGradient id="gcor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#f1d9d5" />
+                <stop offset=".55" stopColor="#d7a19e" />
+                <stop offset="1" stopColor="#96384f" />
+              </linearGradient>
+            </defs>
+            <path d="M32 55C14 42 3 32 3 18.5 3 9.6 10 3 18.4 3c5.6 0 10.4 3 13.6 7.6C35.2 6 40 3 45.6 3 54 3 61 9.6 61 18.5 61 32 50 42 32 55z" fill="url(#gcor)" stroke="#e3c98f" strokeWidth="1.6" />
+            <path d="M14 15c1.5-4 5-6 9-5.5" stroke="#fff" strokeOpacity=".7" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+          </svg>
+        </motion.div>
+      </motion.div>
     </div>
   )
 }

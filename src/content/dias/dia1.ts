@@ -9,6 +9,12 @@ export default {
    * `texto` es opcional (una frase corta sobre la foto). Si no hay texto, se muestra solo la fecha.
    */
   recapTitulo: 'Nuestro recap',
+  /** Primera historia del recap: un mensaje de texto. Separá párrafos con una línea en blanco. */
+  recapIntro: `Siempre hago estos recaps todos los años, bebé. Sé que capaz no es muy original, pero a mí me encanta recordar todo lo que pasamos juntos.
+
+Este año no llegué a hacer un book de fotos, pero espero que esto te guste. Soy muy malo seleccionando fotos y lo hice un poco apurado, porque soy muy colgado y lo sabés.
+
+Pero aun siendo así, te amo mucho y te extraño mucho.`,
   recap: [
     { src: '/media/fotos/foto-2024-06-30.jpg', fecha: '2024-06-30' },
     { src: '/media/fotos/foto-2024-07-06.jpg', fecha: '2024-07-06' },
