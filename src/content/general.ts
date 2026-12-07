@@ -23,7 +23,7 @@ export const GENERAL = {
     titulo: 'Nuestro pequeño universo',
     subtitulo: '7 días para celebrar nuestra historia',
     foto: {
-      src: '/media/fotos/recap-08.jpg', // foto de ustedes dos (vertical queda mejor)
+      src: '/media/fotos/recap-07.jpg', // foto de ustedes dos (vertical queda mejor)
       alt: 'Mile y Lucas',
       pie: 'nosotros', // ✎ texto escrito a mano debajo de la foto
     },
