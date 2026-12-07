@@ -45,7 +45,7 @@ export default {
     { src: '/media/fotos/foto-2025-12-21-0405.jpg', fecha: '2025-12-21' },
     { src: '/media/fotos/foto-2025-12-23-1200.jpg', fecha: '2025-12-23' },
     { src: '/media/fotos/foto-2026-01-03.jpg', fecha: '2026-01-03' },
-    { src: '/media/fotos/foto-2026-01-10-1455.jpg', fecha: '2026-01-10', evento: 'Tu cumple' },
+    { src: '/media/fotos/foto-2026-01-10-1451.jpg', fecha: '2026-01-10', evento: 'Tu cumple' },
     { src: '/media/fotos/foto-2026-01-20-1846.jpg', fecha: '2026-01-20' },
     { src: '/media/fotos/foto-2026-01-24.jpg', fecha: '2026-01-24' },
     { src: '/media/fotos/foto-2026-02-14.jpg', fecha: '2026-02-14', lugar: 'Cataratas del Iguazú' },
