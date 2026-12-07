@@ -2,6 +2,7 @@ import type { DiaMeta } from './tipos'
 
 /**
  * Los 7 días. La fecha manda: cada día se desbloquea a las 00:00 (hora de Argentina).
+ * `adelanto` es lo único que se ve mientras el día está bloqueado: que dé intriga sin contar nada.
  * El contenido de cada día está en /src/content/dias/diaN.ts
  */
 export const DIAS: DiaMeta[] = [
@@ -16,42 +17,42 @@ export const DIAS: DiaMeta[] = [
   {
     numero: 2,
     fecha: '2026-12-08',
-    titulo: 'Por fin juntos',
-    bajada: 'Un video, un mensaje y una sorpresa esperándote.',
-    adelanto: 'Algo pasa cuando volvés.',
-    apertura: 'avion',
+    titulo: 'En movimiento',
+    bajada: 'Un recap de nuestros videos más lindos.',
+    adelanto: 'Las fotos cobran vida.',
+    apertura: 'polaroid',
   },
   {
     numero: 3,
     fecha: '2026-12-09',
-    titulo: 'Nuestros recuerdos',
-    bajada: 'Viajes, fotos y un juego para ver cuánto te acordás.',
-    adelanto: 'Vas a necesitar memoria.',
-    apertura: 'polaroid',
+    titulo: 'La misión de Pupilo',
+    bajada: 'Bienvenida a casa. Pupilo tiene algo para vos.',
+    adelanto: 'Volvés a casa, y alguien te está esperando.',
+    apertura: 'huella',
   },
   {
     numero: 4,
     fecha: '2026-12-10',
-    titulo: 'La misión de Pupilo',
-    bajada: 'Una búsqueda del tesoro con un cómplice peludo.',
-    adelanto: 'Alguien está guardando un secreto.',
-    apertura: 'huella',
+    titulo: 'La caja sorpresa',
+    bajada: 'Hay una caja esperando que la abras.',
+    adelanto: 'Algo para abrir con las manos.',
+    apertura: 'estrella',
   },
   {
     numero: 5,
     fecha: '2026-12-11',
-    titulo: '20 razones por las que te amo',
-    bajada: 'Un frasco lleno de papelitos. Abrilos de a uno.',
-    adelanto: 'Algo para abrir de a poquito.',
-    apertura: 'frasco',
+    titulo: 'Noche de sushi',
+    bajada: 'Hoy salimos a comer sushi, vos y yo.',
+    adelanto: 'Andá preparando los palitos.',
+    apertura: 'brujula',
   },
   {
     numero: 6,
     fecha: '2026-12-12',
-    titulo: 'Nuestra próxima aventura',
-    bajada: 'Todo lo que nos falta vivir (y un vale).',
-    adelanto: 'Mirá para adelante.',
-    apertura: 'brujula',
+    titulo: 'Un día para nosotros',
+    bajada: 'Una sorpresa más antes del final.',
+    adelanto: 'Casi llegamos al final.',
+    apertura: 'frasco',
   },
   {
     numero: 7,
