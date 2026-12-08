@@ -105,3 +105,14 @@ export interface FotoRecap {
   /** Lugar, si no es Bariloche (ej: "Cataratas del Iguazú"). */
   lugar?: string
 }
+
+export interface VideoRecap {
+  /** MP4 en /public/media/videos */
+  src: Ruta
+  /** Imagen de portada (primer cuadro del video). */
+  poster?: Ruta
+  /** AAAA-MM-DD */
+  fecha: string
+  evento?: string
+  lugar?: string
+}
