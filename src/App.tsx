@@ -22,9 +22,9 @@ type CompDia = ComponentType<PropsDia & { onFinal?: () => void }>
 const CARGADORES: Record<number, () => Promise<{ default: CompDia }>> = {
   1: () => import('./components/days/Dia1'),
   2: () => import('./components/days/Dia2'),
-  3: () => import('./components/days/Dia3'),
-  4: () => import('./components/days/Dia4'),
-  5: () => import('./components/days/Dia5'),
+  3: () => import('./components/days/DiaSushi'),
+  4: () => import('./components/days/DiaCaja'),
+  5: () => import('./components/days/Dia4'), // misión de Pupilo
   6: () => import('./components/days/Dia6'),
   7: () => import('./components/days/Dia7'),
 }

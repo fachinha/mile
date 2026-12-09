@@ -20,7 +20,7 @@ export function Calendario({ ahora, abiertos, onAbrir, onFinal }: Props) {
   )
   const cuantos = estados.filter((e) => e === 'abierta').length
   const completo = abiertos.includes(7)
-  const pupiloVisible = estaDesbloqueado(DIAS[2].fecha, ahora)
+  const pupiloVisible = estaDesbloqueado(DIAS[4].fecha, ahora)
 
   return (
     <section id="calendario" className="papel relative overflow-hidden px-5 pb-16 pt-14">
