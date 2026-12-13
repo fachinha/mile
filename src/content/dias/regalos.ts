@@ -25,3 +25,14 @@ export const CAJA = {
   boton: '¡La abrí!',
   alEncontrar: '✎ Mensaje para cuando la abra (opcional).',
 }
+
+export const TELO = {
+  intro: '✎ Línea opcional para abrir el día.',
+  icono: 'telo' as const,
+  titulo: 'Una noche en el telo',
+  texto: 'Esta noche es solo nuestra. Vos, yo y una habitación.',
+  secreto: null,
+  pista: '✎ Hora o lugar (opcional).',
+  boton: 'Acepto 😏',
+  alEncontrar: 'Sabía que ibas a decir que sí. Preparate.',
+}

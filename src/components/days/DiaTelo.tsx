@@ -1,0 +1,6 @@
+import { TELO } from '../../content/dias/regalos'
+import { DiaRegalo } from './DiaRegalo'
+import type { PropsDia } from './tipos'
+export default function DiaTelo(p: PropsDia) {
+  return <DiaRegalo {...p} c={TELO} />
+}

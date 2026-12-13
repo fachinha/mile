@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
-import { Fish, MapPin, Package } from 'lucide-react'
+import { BedDouble, Fish, MapPin, Package } from 'lucide-react'
 import { Pagina } from './Pagina'
 import type { PropsDia } from './tipos'
 import { Seccion } from '../ui/Seccion'
@@ -11,7 +11,7 @@ import { vibrar } from '../../lib/vibrar'
 
 export interface ContenidoRegalo {
   intro: string
-  icono: 'sushi' | 'caja'
+  icono: 'sushi' | 'caja' | 'telo'
   titulo: string
   texto: string
   secreto: { frase: string; lectura: string; traduccion: string } | null
@@ -26,7 +26,7 @@ export function DiaRegalo({ dia, onVolver, c }: PropsDia & { c: ContenidoRegalo 
   const [verPista, setVerPista] = useState(false)
   const [hecho, setHecho] = useGuardado(`regalo-${dia.numero}`, false)
   const [festejo, setFestejo] = useState(false)
-  const Icono = c.icono === 'sushi' ? Fish : Package
+  const Icono = c.icono === 'sushi' ? Fish : c.icono === 'telo' ? BedDouble : Package
 
   return (
     <Pagina dia={dia} intro={c.intro} onVolver={onVolver}>

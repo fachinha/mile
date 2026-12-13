@@ -25,7 +25,7 @@ const CARGADORES: Record<number, () => Promise<{ default: CompDia }>> = {
   3: () => import('./components/days/DiaSushi'),
   4: () => import('./components/days/DiaCaja'),
   5: () => import('./components/days/Dia4'), // misión de Pupilo
-  6: () => import('./components/days/Dia6'),
+  6: () => import('./components/days/DiaTelo'),
   7: () => import('./components/days/Dia7'),
 }
 const COMPONENTES = Object.fromEntries(Object.entries(CARGADORES).map(([k, f]) => [k, lazy(f)])) as Record<string, CompDia>

@@ -49,9 +49,9 @@ export const DIAS: DiaMeta[] = [
   {
     numero: 6,
     fecha: '2026-12-12',
-    titulo: 'Un día para nosotros',
-    bajada: 'Una sorpresa más antes del final.',
-    adelanto: 'Casi llegamos al final.',
+    titulo: 'Una noche para nosotros',
+    bajada: 'Hoy dormimos afuera.',
+    adelanto: 'Esta noche no volvemos a casa.',
     apertura: 'frasco',
   },
   {
